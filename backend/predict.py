@@ -31,6 +31,9 @@ def predict_disease(image_bytes):
         return result
 
     predicted_index = int(np.argmax(predictions[0]))
+    print("MODEL OUTPUT:", predictions[0])
+print("PREDICTED INDEX:", predicted_index)
+print("CONFIDENCE:", float(predictions[0][predicted_index]) * 100)
     confidence_score = float(predictions[0][predicted_index]) * 100
 
 
