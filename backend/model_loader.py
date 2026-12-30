@@ -1,8 +1,10 @@
+
 import os
 import tensorflow as tf
+from huggingface_hub import hf_hub_download
 
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "model", "plant_disease_model.keras")
-
+REPO_ID = "iondnjnf/Plant_Disease_Detection"
+MODEL_FILENAME = "plant_disease_model.keras"
 
 CLASS_LABELS = [
     "Pepper - Bacterial Spot",
@@ -13,8 +15,7 @@ CLASS_LABELS = [
     "Tomato - Bacterial Spot"
 ]
 
-
-IMAGE_SIZE = (128, 128) 
+IMAGE_SIZE = (128, 128)
 
 trained_model = None
 
@@ -22,17 +23,26 @@ trained_model = None
 def load_model():
     global trained_model
 
-    if not os.path.exists(MODEL_PATH):
-        print("WARNING: Model file not found at:", MODEL_PATH)
-        print("Server will run, but /predict will return an error until you train a model.")
-        trained_model = None
-        return
-
     try:
-        trained_model = tf.keras.models.load_model(MODEL_PATH)
-        print("Plant disease model loaded successfully.")
+        print("Downloading model from Hugging Face...")
+
+        model_path = hf_hub_download(
+            repo_id=REPO_ID,
+            filename=MODEL_FILENAME
+        )
+
+        trained_model = tf.keras.models.load_model(model_path)
+
+        print("Plant disease model loaded successfully!")
+        print("Model output classes:", trained_model.output_shape[-1])
+
+        if trained_model.output_shape[-1] != len(CLASS_LABELS):
+            raise ValueError(
+                "Model output classes do not match CLASS_LABELS"
+            )
+
     except Exception as e:
-        print("ERROR while loading model:", str(e))
+        print("ERROR loading model:", str(e))
         trained_model = None
 
 
