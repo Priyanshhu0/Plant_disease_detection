@@ -7,12 +7,12 @@ REPO_ID = "iondnjnf/Plant_Disease_Detection"
 MODEL_FILENAME = "plant_disease_model.keras"
 
 CLASS_LABELS = [
-    "Pepper - Bacterial Spot",
-    "Pepper - Healthy",
-    "Potato - Early Blight",
-    "Potato - Late Blight",
-    "Potato - Healthy",
-    "Tomato - Bacterial Spot"
+    "Pepper - Bacterial Spot",  
+    "Pepper - Healthy",         
+    "Potato - Early Blight",    
+    "Potato - Healthy",        
+    "Potato - Late Blight",     
+    "Tomato - Bacterial Spot"  
 ]
 
 IMAGE_SIZE = (128, 128)
